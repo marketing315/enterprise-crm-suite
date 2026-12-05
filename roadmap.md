@@ -1,8 +1,10 @@
 # Cloud reactivation after credit replenishment
 
 - [x] Resume Lovable Cloud after the user confirms credits are available.
-- [ ] Confirm backend health and inspect pending lead receipt/export recovery; blocked until Cloud finishes starting.
-- [ ] Recover missing Meta leads and verify Google Sheet delivery without duplicates; requires healthy Cloud and access to the relevant recovery tools.
+- [x] Confirm backend health (database and auth responding normally).
+- [x] Fix ambiguous find_or_create_deal calls in all sibling ingestion/contact paths (8 contract tests passed), deploy 5 affected functions, and restore 9 affected Meta deal links without deleting data; zero missing deal links remain since 4 December.
+- [x] Inspect pending lead receipt/export recovery: dispatcher exported 14/14 recovered leads successfully; no pending/failed/dead-letter Sheets jobs remain.
+- [x] Recover missing Meta leads from 4 December through 5 December 17:54 UTC: MyMed 14 recovered, 9 already present; Sonimed/Excell had zero leads in the discovered forms. Read actual LEADS rows and matched all 23 CRM Meta events one-to-one with zero missing; no duplicate backfill inserts. Website requests never received by Cloud during downtime remain outside this verification.
 
 # Requested test-lead deletion and CallAI explanation
 

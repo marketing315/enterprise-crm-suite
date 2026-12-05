@@ -37,6 +37,7 @@ export function useCreateContactDeal() {
       const { data, error } = await supabase.rpc('find_or_create_deal', {
         p_brand_id: brandId,
         p_contact_id: contactId,
+        p_stage_id: null,
       });
 
       if (error) throw error;

@@ -185,6 +185,7 @@ export function NewContactDialog({ onContactCreated, onDuplicateFound, trigger }
       const { error: dealError } = await supabase.rpc("find_or_create_deal", {
         p_brand_id: brandId,
         p_contact_id: contactId,
+        p_stage_id: null,
       });
 
       if (dealError) {

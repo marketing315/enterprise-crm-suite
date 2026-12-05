@@ -362,7 +362,7 @@ async function processLeadChange(
       // Find or create deal
       const { data: dealResult, error: dealError } = await supabase.rpc(
         "find_or_create_deal",
-        { p_brand_id: targetBrandId, p_contact_id: contactId }
+        { p_brand_id: targetBrandId, p_contact_id: contactId, p_stage_id: null }
       );
       if (dealError) {
         console.error(`[META-EVENT] Failed to create deal for ${leadgenId}:`, dealError);

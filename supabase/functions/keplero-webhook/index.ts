@@ -397,6 +397,7 @@ async function handleKepleroPayload(
   const { data: dealId, error: dealError } = await supabaseAdmin.rpc("find_or_create_deal", {
     p_brand_id: brandId,
     p_contact_id: contactId,
+    p_stage_id: null,
   });
   if (dealError) {
     console.error("[Keplero] Deal find/create failed:", dealError.message);

@@ -271,7 +271,7 @@ Deno.serve(async (req) => {
         contactId = cId as string;
         await supabase.from("contacts").update({ marketing_consent: true }).eq("id", contactId);
         const { data: dId } = await supabase.rpc("find_or_create_deal", {
-          p_brand_id: ev.brand_id, p_contact_id: contactId,
+          p_brand_id: ev.brand_id, p_contact_id: contactId, p_stage_id: null,
         });
         dealId = (dId as string) ?? null;
         try {

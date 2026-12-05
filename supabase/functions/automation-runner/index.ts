@@ -287,6 +287,7 @@ async function executeCreateDeal(action: Action, ctx: ActionContext): Promise<Re
   const { data: dealId, error } = await ctx.supabase.rpc("find_or_create_deal", {
     p_brand_id: ctx.brandId,
     p_contact_id: contactId,
+    p_stage_id: null,
   });
   
   if (error) throw error;
