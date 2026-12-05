@@ -1,3 +1,9 @@
+# Cloud reactivation after credit replenishment
+
+- [x] Resume Lovable Cloud after the user confirms credits are available.
+- [ ] Confirm backend health and inspect pending lead receipt/export recovery; blocked until Cloud finishes starting.
+- [ ] Recover missing Meta leads and verify Google Sheet delivery without duplicates; requires healthy Cloud and access to the relevant recovery tools.
+
 # Requested test-lead deletion and CallAI explanation
 
 - [x] Identify only today's Sonimed TEST Claude contacts, their related records and exact rows in all three sheet tabs (11 website submissions; 8 exported events, 3 suppressed duplicates).
