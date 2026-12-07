@@ -29,6 +29,23 @@ import {
 
 const ADSET_COLUMN_INDEX = LEADS_HEADERS.indexOf("AdSet");
 
+Deno.test("CallAI row shows this call's outcome and AI handling in Motivo", () => {
+  const row = buildRow(
+    { source_name: "CallAI - Appuntamento Fissato", raw_payload: { call_outcome: "confirmed" } },
+    { esito_chiamata: "Non interessato", lead_reason: "Prova gratuita" },
+    "MyMed", "", "", null,
+  );
+  assertEquals(row[LEADS_HEADERS.indexOf("Motivo")], "Gestito da AI — Appuntamento fissato");
+});
+
+Deno.test("unrelated lead reason stays unchanged", () => {
+  const row = buildRow(
+    { source_name: "Meta", raw_payload: { call_outcome: "confirmed" } },
+    { lead_reason: "Prova gratuita" }, "MyMed", "", "", null,
+  );
+  assertEquals(row[LEADS_HEADERS.indexOf("Motivo")], "Prova gratuita");
+});
+
 // ---------- 1. Header contract ----------
 
 Deno.test("LEADS_HEADERS keeps 'Numero' at column E (index 4)", () => {

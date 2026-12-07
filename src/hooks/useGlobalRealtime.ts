@@ -58,6 +58,7 @@ const TABLE_QUERY_MAP: Record<string, InvalidationEntry[]> = {
   ],
   contacts: [
     { key: ['contacts'] },
+    { key: ['contact'] },
     { key: ['contact-search'] },
     { key: ['dashboard-total-contacts'] },
   ],

@@ -2,6 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { timingSafeEqual } from "../_shared/crypto.ts";
 import { createCircuitBreaker } from "../_shared/circuit-breaker.ts";
 import { buildFormNameMap, resolveMetaFormNames, composeAdsetCell } from "../_shared/meta-form-name.ts";
+import { getSheetLeadReason, getSheetCallMessage } from "../_shared/callai-outcome.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -454,7 +455,7 @@ function buildLeadsRow(
     String(payload.campaign || payload.campaign_name || payload.meta_campaign_name || payload.utm_campaign || ""),
     leadEvent.source_name || leadEvent.source,
     composeAdsetCell(String(payload.adset || payload.adset_name || payload.meta_adset_name || payload.fetched_payload?.adset_name || payload.fetched_payload?.adset || ""), formName),
-    contact?.lead_reason || "",
+    getSheetLeadReason(leadEvent.source_name, payload, contact?.lead_reason),
     [contact?.lead_message, formatQuizAnswers(contact?.quiz_answers)].filter(Boolean).join(" | "),
     contact?.cap || "",
     contact?.city || "",
@@ -1038,7 +1039,8 @@ Deno.serve(async (req: Request) => {
 
     // Build PRD-aligned row data (20 columns)
     const rawPayload = leadEvent.raw_payload || {};
-    const message = String(rawPayload.message || rawPayload.messaggio || rawPayload.notes || rawPayload.pain_area || "");
+    const message = getSheetCallMessage(leadEvent.source_name, rawPayload,
+      String(rawPayload.message || rawPayload.messaggio || rawPayload.notes || rawPayload.pain_area || ""));
     const campaignName = String(rawPayload.campaign_name || rawPayload.campagna || rawPayload.utm_campaign || "");
     const adsetName = String(rawPayload.adset_name || rawPayload.adset || rawPayload.fetched_payload?.adset_name || rawPayload.fetched_payload?.adset || rawPayload.utm_content || "");
     const adName = String(rawPayload.ad_name || rawPayload.ad || rawPayload.creative || "");

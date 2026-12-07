@@ -1,3 +1,9 @@
+# CallAI outcome restoration
+
+- [x] Restore CallAI outcome updates in standard ingestion and event-specific AI outcomes in Google Sheets; deploy and run regression tests (88 Deno tests passed).
+- [x] Fill 12 missing December contact outcomes without overwriting existing values; correct 39 sheet cells for 13 December CallAI events, with zero rows appended.
+- [x] Verify received outcomes through the CRM and Google Sheet (3 outcome types visible in contact details; sheet reread matched).
+
 # Cloud reactivation after credit replenishment
 
 - [x] Resume Lovable Cloud after the user confirms credits are available.

@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { buildFormNameMap, resolveMetaFormNames, composeAdsetCell } from "../_shared/meta-form-name.ts";
+import { getSheetLeadReason } from "../_shared/callai-outcome.ts";
 
 // Re-exported for the unit tests in index.test.ts.
 export { composeAdsetCell };
@@ -242,7 +243,7 @@ export function buildRow(event: any, contact: any, brandName: string, phone: str
     payload.campaign || payload.campaign_name || payload.meta_campaign_name || payload.utm_campaign || "",
     event.source_name || "",
     composeAdsetCell(payload.adset || payload.adset_name || payload.meta_adset_name || "", formName),
-    contact?.lead_reason || "",
+    getSheetLeadReason(event.source_name, payload, contact?.lead_reason),
     [contact?.lead_message, contact?.quiz_answers ? formatQuizAnswers(contact.quiz_answers) : ""].filter(Boolean).join(" | ") || "",
     contact?.cap || "",
     contact?.city || "",

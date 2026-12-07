@@ -38,6 +38,7 @@ import {
 import { tryFlattenSystemeIoPayload } from "../_shared/webhook-ingest/mappers/systeme.ts";
 import type { PayloadSchema } from "../_shared/webhook-ingest/types.ts";
 import { enqueueSheetsExport } from "../_shared/webhook-ingest/sheets-enqueue.ts";
+import { getCallAiOutcome } from "../_shared/callai-outcome.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -741,6 +742,10 @@ Deno.serve(async (req: Request) => {
       );
     }
 
+    // CallAI uses the standard handler and sends call_outcome, not the
+    // specialized Keplero args.esito_chiamata contract. Persist it explicitly.
+    const callAiOutcome = getCallAiOutcome(source.name, effectivePayload);
+
     // Save quiz answers if present in payload
     const quizAnswers = effectivePayload.answers;
     if (quizAnswers && typeof quizAnswers === "object" && !Array.isArray(quizAnswers)) {
@@ -818,6 +823,16 @@ Deno.serve(async (req: Request) => {
       .single();
 
     const isOptedOut = contactData?.status === "archived";
+
+    if (callAiOutcome && !isOptedOut) {
+      const { error: outcomeError } = await supabaseAdmin
+        .from("contacts")
+        .update({ esito_chiamata: callAiOutcome })
+        .eq("id", contactId)
+        .eq("brand_id", brandId)
+        .neq("status", "archived");
+      if (outcomeError) throw new Error("CallAI outcome update failed");
+    }
 
     // === DEDUPLICATION CHECK ===
     // Moved BEFORE find_or_create_deal to avoid a useless DB call for duplicates.
