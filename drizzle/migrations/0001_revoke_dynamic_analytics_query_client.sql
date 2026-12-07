@@ -1,0 +1,2 @@
+REVOKE EXECUTE ON FUNCTION public.dynamic_analytics_query(text, text, uuid, timestamptz, timestamptz, text, jsonb, int4) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.dynamic_analytics_query(text, text, uuid, timestamptz, timestamptz, text, jsonb, int4) TO service_role;

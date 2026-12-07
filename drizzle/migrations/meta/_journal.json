@@ -8,6 +8,13 @@
       "when": 1791378373992,
       "tag": "0000_meta_form_sheet_exclusions",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796641799210,
+      "tag": "0001_revoke_dynamic_analytics_query_client",
+      "breakpoints": true
     }
   ]
 }
