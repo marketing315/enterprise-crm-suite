@@ -30,3 +30,13 @@ Every accepted CallAI call outcome must be visible in the contact and in that ca
 - Deployed webhook-ingest, sheets-export and sheets-leads-export.
 - Called the deployed exporter with a previously exported real CallAI event: HTTP 200, `already_exported`; no duplicate appended.
 - Existing successful export jobs, source activation settings, appointments, deals, notes, and older outcomes were not reset or reprocessed. No synthetic lead was submitted to the live CRM.
+
+## Historical recovery requested afterward
+
+- Reviewed all 872 accepted MyMed CallAI events from 3 April through 4 December. Rejected requests from the inactive source remain untouched; that source was not reactivated.
+- Filled another 642 empty contact outcomes from each contact's latest accepted CallAI event: 24 Appuntamento fissato, 2 Appuntamento annullato, 258 Non interessato, 99 Da ricontattare, 259 Chiamata interrotta. Previously populated outcomes were preserved. No eligible contact outcome remains empty.
+- Matched every event to one existing row in LEADS, ALL_RAW and its source RAW tab. Older exports used UTC minutes or original ISO timestamps; matched these legacy formats without changing any timestamp.
+- Added missing outcome labels to another 859 calls: 2,577 cells across seven tabs. The 13 calls recovered earlier remained unchanged.
+- Read the Google Sheet before and after the batch update through the configured Google Sheets connection. Compared the complete returned snapshots: every outcome update matched, all row counts and unrelated cells remained unchanged.
+- Rerunning the recovery planner returned zero changes and zero unresolved rows.
+- Seven focused Deno recovery tests passed. Signed-in browser check confirmed a historical contact now shows Chiamata interrotta.

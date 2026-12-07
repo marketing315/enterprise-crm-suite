@@ -5,3 +5,4 @@
 - Recovery manifests use `scripts/lead-sheet-audit.mjs` to compare actual sheet rows one-to-one by Rome minute, brand, source and identity; expired export logs alone never justify appending a row.
 - Every Data API call to `find_or_create_deal` must explicitly pass `p_stage_id` (null for the default stage), because the legacy two-argument overload otherwise makes dispatch ambiguous.
 - CallAI outcomes use `_shared/callai-outcome.ts` in standard webhook ingestion and Sheets export; sheet outcomes come from each event, never the contact's latest outcome, to preserve call history.
+- Historical CallAI sheet recovery uses `scripts/callai-sheet-recovery.ts` to match existing rows one-to-one by event minute, brand, source and phone; it changes only outcome cells and never appends rows.

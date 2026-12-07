@@ -1,5 +1,6 @@
 # CallAI outcome restoration
 
+- [x] Recover remaining historical accepted CallAI outcomes: 642 additional empty contact fields and 859 additional calls across LEADS/ALL_RAW/source RAW tabs (2,577 cells); all 872 accepted calls matched, zero remaining changes or unmatched rows, row counts and unrelated cells preserved; 7 recovery tests passed and historical contact verified in signed-in UI.
 - [x] Restore CallAI outcome updates in standard ingestion and event-specific AI outcomes in Google Sheets; deploy and run regression tests (88 Deno tests passed).
 - [x] Fill 12 missing December contact outcomes without overwriting existing values; correct 39 sheet cells for 13 December CallAI events, with zero rows appended.
 - [x] Verify received outcomes through the CRM and Google Sheet (3 outcome types visible in contact details; sheet reread matched).
