@@ -15,6 +15,13 @@
       "when": 1796641799210,
       "tag": "0001_revoke_dynamic_analytics_query_client",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796641856258,
+      "tag": "0002_revoke_assert_brand_access_client",
+      "breakpoints": true
     }
   ]
 }

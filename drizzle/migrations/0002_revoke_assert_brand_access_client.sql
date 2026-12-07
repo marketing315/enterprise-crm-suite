@@ -1,0 +1,2 @@
+REVOKE EXECUTE ON FUNCTION public.assert_brand_access(uuid, uuid, text, uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.assert_brand_access(uuid, uuid, text, uuid) TO service_role;
