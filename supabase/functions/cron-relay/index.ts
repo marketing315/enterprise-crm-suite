@@ -52,6 +52,7 @@ const ALLOWED_TARGETS = new Set<string>([
   "cron-health-monitor",
   "meta-token-health-check",
   "meta-leads-recover",
+  "voispeed-queue-alerts-evaluator",
 ]);
 
 console.log("[cron-relay] build=2026-09-01-targets-v2");
