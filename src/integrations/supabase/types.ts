@@ -15652,6 +15652,14 @@ export type Database = {
         Args: { p_provider: string; p_redirect_uri: string }
         Returns: boolean
       }
+      is_sileads_initial_deal_event: {
+        Args: {
+          p_event_type: Database["public"]["Enums"]["webhook_event_type"]
+          p_payload: Json
+          p_url: string
+        }
+        Returns: boolean
+      }
       is_thread_member: {
         Args: { p_thread_id: string; p_user_id: string }
         Returns: boolean

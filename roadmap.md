@@ -1,3 +1,8 @@
+# SiLeads initial-delivery correction
+
+- [x] Apply a destination-specific initial-deal filter without changing CRM records or later stage updates.
+- [x] Verify nine regression cases and real Cesare/Ines payloads against the deployed filter; all assertions passed without external sends. No new incoming lead was generated for an end-to-end send test.
+
 # CallAI outcome restoration
 
 - [x] Recover remaining historical accepted CallAI outcomes: 642 additional empty contact fields and 859 additional calls across LEADS/ALL_RAW/source RAW tabs (2,577 cells); all 872 accepted calls matched, zero remaining changes or unmatched rows, row counts and unrelated cells preserved; 7 recovery tests passed and historical contact verified in signed-in UI.

@@ -22,6 +22,20 @@
       "when": 1796641856258,
       "tag": "0002_revoke_assert_brand_access_client",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796983649110,
+      "tag": "0003_sileads_skip_initial_deal_delivery",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796983693594,
+      "tag": "0004_verify_sileads_initial_delivery",
+      "breakpoints": true
     }
   ]
 }
